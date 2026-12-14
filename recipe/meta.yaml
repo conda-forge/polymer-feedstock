@@ -41,9 +41,9 @@ requirements:
     - python
     - cython
     - h5py
-    - numba  # required by hygeos-core[numba]
+    - numba  # required by the numba extra of hygeos-core
     - hygeos-core >=2.0.2
-    - eoread >=2.0.0,<3
+    - eoread >=2.0.1,<3
     - eotools >=1.0.1,<2
     - netcdf4
     - numpy >=2
