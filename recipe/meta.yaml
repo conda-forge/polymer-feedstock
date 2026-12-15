@@ -1,4 +1,4 @@
-{% set version = "4.17.3" %}
+{% set version = "5.0.0" %}
 
 package:
   name: polymer
@@ -6,15 +6,15 @@ package:
 
 source:
   url: https://github.com/hygeos/polymer/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 6b7cfb1593094ea03fc2176d57db0bede893c32724b65eee0013691704d2c133
+  sha256: c00d1671aee8c876235f35c3db8231d482643631cf90d29ebaa893b79ea8f9a5
 
 build:
-  number: 3
+  number: 1
   script:
     - {{ PYTHON }} -m pip install . -vv      # [build_platform == target_platform]
     - meson setup ${MESON_ARGS} builddir/    # [build_platform != target_platform]
     - meson install -C builddir              # [build_platform != target_platform]
-  skip: True  # [py<311]
+  skip: true  # [py<311]
   entry_points:
     - polymer = polymer.cli:main
 
@@ -24,28 +24,41 @@ requirements:
     - cross-python_{{ target_platform }}     # [build_platform != target_platform]
     - {{ compiler('c') }}
     - {{ stdlib('c') }}
-    - cython
     - ninja  # needed to make osx_arm64 build succeed
-    - numpy  # ensure numpy headers are available during cythonization
-    - pkg-config
+    - pkgconf
   host:
     - python
     - pip
     - meson-python
+    # cython and numpy must stay in host (not build): conda-build >=26 creates
+    # a separate build env with its own python (and hence its own, newer
+    # numpy), so a build-env cython would cythonize against a different numpy
+    # pxd than the headers used at compile time (breaks py3.11 builds)
+    - cython
     - numpy  # needed at build time for includes
   run:
+    # mirror [project.dependencies] of polymer v5.0.0
     - python
     - cython
     - h5py
-    - hygeos-core <1.3.0
-    - eoread
-    - eotools
+    - numba  # required by the numba extra of hygeos-core
+    - hygeos-core >=2.0.2
+    - eoread >=2.0.1,<3
+    - eotools >=1.0.1,<2
     - netcdf4
-    - numpy
+    - numpy >=2
     - pandas
     - pyhdf
     - scipy
     - xarray
+    - dask
+    - h5netcdf
+    - cfgrib
+    - packaging
+    # pint 0.26.2 does not parse the UDUNITS units such as "m.s-1" (OLCI wind
+    # speed) through cf_xarray, used by eotools
+    - pint <0.26.2
+    - luts
   run_constrained:
     - rioxarray !=0.20.0 pyhd8ed1ab_0  # pins numpy >=1.23 but actually requires >=2
 
