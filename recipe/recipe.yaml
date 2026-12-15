@@ -16,11 +16,12 @@ build:
   skip: match(python, "<3.11")
   script:
     - if: build_platform == target_platform
-      then: ${{ PYTHON }} -m pip install . -vv
+      then:
+        - ${{ PYTHON }} -m pip install . -vv
     - if: build_platform != target_platform
-      then: meson setup ${MESON_ARGS} builddir/
-    - if: build_platform != target_platform
-      then: meson install -C builddir
+      then:
+        - meson setup ${MESON_ARGS} builddir/
+        - meson install -C builddir
   python:
     entry_points:
       - polymer = polymer.cli:main
