@@ -9,7 +9,7 @@ source:
   sha256: c00d1671aee8c876235f35c3db8231d482643631cf90d29ebaa893b79ea8f9a5
 
 build:
-  number: 0
+  number: 1
   script:
     - {{ PYTHON }} -m pip install . -vv      # [build_platform == target_platform]
     - meson setup ${MESON_ARGS} builddir/    # [build_platform != target_platform]
@@ -25,7 +25,7 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib('c') }}
     - ninja  # needed to make osx_arm64 build succeed
-    - pkg-config
+    - pkgconf
   host:
     - python
     - pip
