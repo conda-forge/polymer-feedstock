@@ -83,13 +83,13 @@ tests:
         - python
     script:
       - if: unix
-        then: export DIR_DATA=$PWD/auxdata
+        then:
+          - export DIR_DATA=$PWD/auxdata
+          - mkdir -p $DIR_DATA/static $DIR_DATA/ancillary
       - if: win
-        then: set DIR_DATA=%CD%\auxdata
-      - if: unix
-        then: mkdir -p $DIR_DATA/static $DIR_DATA/ancillary
-      - if: win
-        then: mkdir %DIR_DATA%\static & mkdir %DIR_DATA%\ancillary
+        then:
+          - set DIR_DATA=%CD%\auxdata
+          - mkdir %DIR_DATA%\static & mkdir %DIR_DATA%\ancillary
       - polymer --help
 
 about:
