@@ -69,7 +69,7 @@ requirements:
     - pint <0.26.2
     - luts
   run_constraints:
-    - rioxarray !=0.20.0 pyhd8ed1ab_0
+    - rioxarray !=0.20.0 pyhd8ed1ab_0  # pins numpy >=1.23 but actually requires >=2
 
 tests:
   - python:
